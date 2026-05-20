@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketMind — Competitor Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #0a1628;
+      --navy: #132337;
+      --navy-soft: #1c3149;
+      --navy-muted: #2a4463;
+      --white: #f8fafc;
+      --white-dim: #e2e8f0;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --chart-teal: #38bdf8;
+      --chart-deep: #1d4ed8;
+      --funding-high: #34d399;
+      --funding-mid: #fbbf24;
+      --funding-low: #f87171;
+      --border: rgba(148, 163, 184, 0.15);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 12px 40px rgba(0, 0, 0, 0.35);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --font: "Instrument Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--white-dim);
+      background: var(--navy-deep);
+      background-image:
+        radial-gradient(ellipse 120% 80% at 50% -30%, rgba(59, 130, 246, 0.18), transparent),
+        linear-gradient(180deg, var(--navy-deep) 0%, #060d18 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .top-bar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 22, 40, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-hero {
+      display: block;
+      width: 100%;
+      height: 200px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      object-fit: cover;
+      background: rgba(10, 22, 40, 0.4);
+    }
+
+    .top-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .product-name {
+      font-size: 1.35rem;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .product-name span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tagline {
+      font-size: 0.875rem;
+      color: rgba(226, 232, 240, 0.75);
+      font-weight: 450;
+      max-width: 28rem;
+    }
+
+    .env-pill {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: rgba(226, 232, 240, 0.7);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.75rem 3rem;
+    }
+
+    .panel {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: linear-gradient(180deg, rgba(28, 49, 73, 0.5) 0%, transparent 100%);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 650;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .panel-sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.8125rem;
+      color: rgba(226, 232, 240, 0.55);
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: min(280px, 100%);
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 0.875rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 0.62rem 0.875rem 0.62rem 2.65rem;
+      font: inherit;
+      font-size: 0.875rem;
+      color: var(--white);
+      background: var(--navy-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    #searchInput::placeholder {
+      color: rgba(226, 232, 240, 0.4);
+    }
+
+    #searchInput:hover {
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    #searchInput:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Table */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.6875rem;
+      font-weight: 650;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.5);
+      background: rgba(10, 22, 40, 0.6);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(96, 165, 250, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .company-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .funding-dot {
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+    }
+
+    .funding-dot--high {
+      background: var(--funding-high);
+    }
+
+    .funding-dot--mid {
+      background: var(--funding-mid);
+    }
+
+    .funding-dot--low {
+      background: var(--funding-low);
+    }
+
+    .company-name-cell {
+      font-weight: inherit;
+      color: inherit;
+    }
+
+    /* Funding chart */
+    .chart-block {
+      border-top: 1px solid var(--border);
+      padding: 1.35rem 1.5rem 1.5rem;
+      background: rgba(10, 22, 40, 0.35);
+    }
+
+    .chart-block-header {
+      margin-bottom: 1rem;
+    }
+
+    .chart-block-title {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 650;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .chart-block-note {
+      margin: 0.25rem 0 0;
+      font-size: 0.75rem;
+      color: rgba(226, 232, 240, 0.5);
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      height: min(340px, 52vh);
+      min-height: 220px;
+    }
+
+    tbody td {
+      padding: 1rem 1.25rem;
+      vertical-align: top;
+      color: rgba(226, 232, 240, 0.92);
+    }
+
+    tbody td.company {
+      font-weight: 600;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    tbody td.metric {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    td.market-score {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px transparent;
+    }
+
+    td.market-score.market-score--top {
+      color: rgba(226, 252, 239, 0.95);
+      background: rgba(52, 211, 153, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.22);
+    }
+
+    td.market-score.market-score--mid {
+      color: rgba(254, 243, 199, 0.95);
+      background: rgba(251, 191, 36, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.22);
+    }
+
+    td.market-score.market-score--bottom {
+      color: rgba(254, 226, 226, 0.94);
+      background: rgba(248, 113, 113, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.22);
+    }
+
+    tbody td.product-cell {
+      color: rgba(226, 232, 240, 0.88);
+      font-weight: 500;
+    }
+
+    tbody td.desc {
+      min-width: 220px;
+      max-width: 360px;
+      color: rgba(226, 232, 240, 0.72);
+      line-height: 1.45;
+    }
+
+    .no-results {
+      display: none;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: rgba(226, 232, 240, 0.5);
+      font-size: 0.875rem;
+    }
+
+    .no-results.visible {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(6, 13, 24, 0.95);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.35rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.8125rem;
+      color: rgba(226, 232, 240, 0.45);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      color: rgba(226, 232, 240, 0.55);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Competitors modal */
+    .modal-root[hidden] {
+      display: none !important;
+    }
+
+    .modal-root {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 13, 24, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-sheet {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 34rem);
+      max-height: min(90vh, 36rem);
+      overflow: auto;
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow:
+        var(--shadow),
+        0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .modal-sheet__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.35rem 1.35rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(28, 49, 73, 0.55) 0%, transparent 100%);
+      position: sticky;
+      top: 0;
+    }
+
+    .modal-sheet__eyebrow {
+      margin: 0 0 0.35rem;
+      font-size: 0.6875rem;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(59, 130, 246, 0.92);
+    }
+
+    .modal-sheet__title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 650;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .modal-sheet__subtitle {
+      margin: 0.35rem 0 0;
+      font-size: 0.78rem;
+      color: rgba(226, 232, 240, 0.5);
+      line-height: 1.4;
+    }
+
+    .modal-close {
+      flex-shrink: 0;
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--white-dim);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .modal-close:hover {
+      border-color: rgba(148, 163, 184, 0.35);
+      color: var(--white);
+    }
+
+    .modal-sheet__body {
+      padding: 1.25rem 1.35rem 1.4rem;
+    }
+
+    .modal-funding-meta {
+      margin: 0 0 1rem;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      color: rgba(226, 232, 240, 0.68);
+      font-weight: 500;
+    }
+
+    .modal-analysis {
+      margin: 0 0 1.25rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: rgba(226, 232, 240, 0.86);
+    }
+
+    .metric-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
+      gap: 0.75rem;
+    }
+
+    .metric-card {
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(10, 22, 40, 0.55);
+      min-width: 0;
+    }
+
+    .metric-card__label {
+      margin: 0 0 0.45rem;
+      font-size: 0.6875rem;
+      font-weight: 650;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.45);
+    }
+
+    .metric-card__value {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .metric-card__value--score .metric-score-suffix {
+      font-weight: 500;
+      font-size: 0.78em;
+      color: rgba(226, 232, 240, 0.45);
+      margin-inline-start: 0.06em;
+    }
+
+    .metric-card__hint {
+      margin: 0.55rem 0 0;
+      font-size: 0.75rem;
+      line-height: 1.42;
+      color: rgba(226, 232, 240, 0.55);
+      font-weight: 450;
+    }
+
+    tbody td.cell-actions {
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .btn-competitors {
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .btn-competitors:hover {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+
+    .btn-competitors:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .top-inner {
+        padding: 1rem 1.25rem;
+      }
+
+      main {
+        padding: 1.25rem 1rem 2rem;
+      }
+
+      thead th,
+      tbody td {
+        padding: 0.75rem 1rem;
+      }
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <img class="header-hero" src="hero.png" alt="MarketMind hero" />
+    <div class="top-inner">
+      <div class="brand">
+        <h1 class="product-name">MarketMind <span>— Competitor Intelligence</span></h1>
+        <p class="tagline">Know your competition, own your market</p>
+      </div>
+      <span class="env-pill" aria-hidden="true">Demo workspace</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="comparison-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="comparison-heading" class="panel-title">Startup comparison matrix</h2>
+          <p class="panel-sub">Sample dataset — refine by any keyword across all fields.</p>
+        </div>
+        <div class="search-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <label for="searchInput" class="visually-hidden">Filter companies</label>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search companies, products, funding…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-controls="comparisonTable"
+          />
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table id="comparisonTable">
+          <thead>
+            <tr>
+              <th scope="col">Company</th>
+              <th scope="col">Founded</th>
+              <th scope="col">Funding ($M)</th>
+              <th scope="col">Employees</th>
+              <th scope="col">Market score</th>
+              <th scope="col">Key product</th>
+              <th scope="col">Positioning</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr data-search="nimbusflow 2021 42 workflow automation enterprise orchestration hybrid cloud 6.0 market score competitors analysis" data-company="NimbusFlow" data-funding-m="42" data-employees="180">
+              <td class="company">
+                <span class="company-row">
+                  <span class="funding-dot funding-dot--mid" role="img" aria-label="Funding between $10M and $50M"></span>
+                  <span class="company-name-cell">NimbusFlow</span>
+                </span>
+              </td>
+              <td class="metric">2021</td>
+              <td class="metric">42</td>
+              <td class="metric">180</td>
+              <td class="metric market-score"></td>
+              <td class="product-cell">Workflow Automation Suite</td>
+              <td class="desc">Enterprise orchestration layer for coordinating hybrid-cloud deployments across teams.</td>
+              <td class="cell-actions"><button type="button" class="btn-competitors">Competitors analysis</button></td>
+            </tr>
+            <tr data-search="latticeiq 2019 67 predictive analytics ml revenue forecasting b2b subscription 9.9 market score competitors analysis" data-company="LatticeIQ" data-funding-m="67" data-employees="320">
+              <td class="company">
+                <span class="company-row">
+                  <span class="funding-dot funding-dot--high" role="img" aria-label="Funding above $50M"></span>
+                  <span class="company-name-cell">LatticeIQ</span>
+                </span>
+              </td>
+              <td class="metric">2019</td>
+              <td class="metric">67</td>
+              <td class="metric">320</td>
+              <td class="metric market-score"></td>
+              <td class="product-cell">Predictive Revenue Engine</td>
+              <td class="desc">ML-driven forecasting and churn signals purpose-built for B2B recurring-revenue motions.</td>
+              <td class="cell-actions"><button type="button" class="btn-competitors">Competitors analysis</button></td>
+            </tr>
+            <tr data-search="vaultcanvas 2022 28 data governance compliance soc 2 gdpr 3.8 market score competitors analysis" data-company="VaultCanvas" data-funding-m="28" data-employees="95">
+              <td class="company">
+                <span class="company-row">
+                  <span class="funding-dot funding-dot--mid" role="img" aria-label="Funding between $10M and $50M"></span>
+                  <span class="company-name-cell">VaultCanvas</span>
+                </span>
+              </td>
+              <td class="metric">2022</td>
+              <td class="metric">28</td>
+              <td class="metric">95</td>
+              <td class="metric market-score"></td>
+              <td class="product-cell">Trust &amp; Governance Cloud</td>
+              <td class="desc">Continuous policy enforcement and audit trails for SOC 2, GDPR, and internal controls.</td>
+              <td class="cell-actions"><button type="button" class="btn-competitors">Competitors analysis</button></td>
+            </tr>
+            <tr data-search="pulse meridian 2020 51 customer success health scoring playbook retention saas 7.5 market score competitors analysis" data-company="Pulse Meridian" data-funding-m="51" data-employees="240">
+              <td class="company">
+                <span class="company-row">
+                  <span class="funding-dot funding-dot--high" role="img" aria-label="Funding above $50M"></span>
+                  <span class="company-name-cell">Pulse Meridian</span>
+                </span>
+              </td>
+              <td class="metric">2020</td>
+              <td class="metric">51</td>
+              <td class="metric">240</td>
+              <td class="metric market-score"></td>
+              <td class="product-cell">Customer Health Command</td>
+              <td class="desc">Unified health scoring and playbook automation for post-sales retention and expansion.</td>
+              <td class="cell-actions"><button type="button" class="btn-competitors">Competitors analysis</button></td>
+            </tr>
+            <tr data-search="forge atlas 2023 19 api infrastructure developer gateway metering anomaly 2.6 market score competitors analysis" data-company="Forge Atlas" data-funding-m="19" data-employees="68">
+              <td class="company">
+                <span class="company-row">
+                  <span class="funding-dot funding-dot--mid" role="img" aria-label="Funding between $10M and $50M"></span>
+                  <span class="company-name-cell">Forge Atlas</span>
+                </span>
+              </td>
+              <td class="metric">2023</td>
+              <td class="metric">19</td>
+              <td class="metric">68</td>
+              <td class="metric market-score"></td>
+              <td class="product-cell">API Control Plane</td>
+              <td class="desc">Developer-first gateway combining usage metering, rate policies, and anomaly detection.</td>
+              <td class="cell-actions"><button type="button" class="btn-competitors">Competitors analysis</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="chart-block" aria-labelledby="funding-chart-title">
+        <div class="chart-block-header">
+          <h3 id="funding-chart-title" class="chart-block-title">Funding comparison</h3>
+          <p class="chart-block-note">Total disclosed funding · millions USD · respects table filter above</p>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="fundingChart" aria-label="Horizontal bar chart of funding by company"></canvas>
+        </div>
+      </div>
+      <p id="emptyState" class="no-results" role="status" aria-live="polite">
+        No companies match your search. Adjust keywords or clear the filter.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© MarketMind Intelligence Ltd. Confidential — illustrative data only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#">Methodology</a>
+        <a href="#">Sources</a>
+        <a href="#">Export CSV</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="competitorsModal" class="modal-root" hidden aria-hidden="true">
+    <div class="modal-scrim" data-modal-dismiss tabindex="-1" aria-hidden="true"></div>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="competitorsModalTitle">
+      <div class="modal-sheet__top">
+        <div>
+          <p class="modal-sheet__eyebrow">Competitors</p>
+          <h2 id="competitorsModalTitle" class="modal-sheet__title"></h2>
+          <p class="modal-sheet__subtitle">Mock competitor dossier · illustrative only</p>
+        </div>
+        <button type="button" class="modal-close" id="competitorsModalClose" aria-label="Close competitors view">
+          Close
+        </button>
+      </div>
+      <div class="modal-sheet__body">
+        <p id="competitorsModalFunding" class="modal-funding-meta"></p>
+        <p id="competitorsModalBlurb" class="modal-analysis"></p>
+        <div class="metric-card-grid">
+          <div class="metric-card">
+            <p class="metric-card__label">Implied valuation (mock)</p>
+            <p id="compMetricValuation" class="metric-card__value"></p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-card__label">Client footprint</p>
+            <p id="compMetricAccounts" class="metric-card__value"></p>
+            <p id="compMetricSegments" class="metric-card__hint"></p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-card__label">Growth score</p>
+            <p class="metric-card__value metric-card__value--score">
+              <span id="compMetricGrowth"></span><span class="metric-score-suffix">/100</span>
+            </p>
+            <p id="compMetricGrowthHint" class="metric-card__hint"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      var navyPalette = [
+        "rgba(59, 130, 246, 0.92)",
+        "rgba(56, 189, 248, 0.88)",
+        "rgba(29, 78, 216, 0.9)",
+        "rgba(96, 165, 250, 0.85)",
+        "rgba(37, 99, 235, 0.88)"
+      ];
+      var borderPalette = [
+        "rgba(147, 197, 253, 0.35)",
+        "rgba(125, 211, 252, 0.4)",
+        "rgba(191, 219, 254, 0.3)",
+        "rgba(191, 219, 254, 0.32)",
+        "rgba(165, 180, 252, 0.28)"
+      ];
+
+      var input = document.getElementById("searchInput");
+      var tbody = document.getElementById("tableBody");
+      var empty = document.getElementById("emptyState");
+      var chartWrap = document.querySelector(".chart-canvas-wrap");
+      var chartBlock = document.querySelector(".chart-block");
+      var canvas = document.getElementById("fundingChart");
+      var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));
+      var chartInstance = null;
+
+      var competitorsModal = document.getElementById("competitorsModal");
+      var competitorsModalClose = document.getElementById("competitorsModalClose");
+      var compTitle = document.getElementById("competitorsModalTitle");
+      var compFundingMeta = document.getElementById("competitorsModalFunding");
+      var compBlurb = document.getElementById("competitorsModalBlurb");
+      var compMetricValuation = document.getElementById("compMetricValuation");
+      var compMetricAccounts = document.getElementById("compMetricAccounts");
+      var compMetricSegments = document.getElementById("compMetricSegments");
+      var compMetricGrowth = document.getElementById("compMetricGrowth");
+      var compMetricGrowthHint = document.getElementById("compMetricGrowthHint");
+
+      var FALLBACK_COMPETITOR_BRIEF = {
+        companyName: "Company",
+        blurb:
+          "No illustrative dossier is defined for this company in the demo dataset.",
+        valuationBand: "—",
+        accountsLabel: "—",
+        segments: "Segments unavailable in demo slice.",
+        growthScore: "—",
+        trendVerb: "—"
+      };
+
+      var COMPETITOR_BRIEF = {
+        NimbusFlow: {
+          companyName: "NimbusFlow",
+          blurb:
+            "Positioned on enterprise workflow depth versus lightweight point tools; deal cycles frequently tilt on compliance-heavy RFP narratives and professional services attach.",
+          valuationBand: "$210M–$260M band (mock implied)",
+          accountsLabel: "~980 active accounts (est.)",
+          segments: "Enterprise · Regulated industries · Logistics",
+          growthScore: 72,
+          trendVerb: "Steadily expanding"
+        },
+        LatticeIQ: {
+          companyName: "LatticeIQ",
+          blurb:
+            "Perceived category depth in revenue forecasting; pressure from bundled analytics in larger suites and mid-market pricing elasticity on standalone seats.",
+          valuationBand: "$420M–$510M band (mock implied)",
+          accountsLabel: "~1.6k active accounts (est.)",
+          segments: "B2B SaaS · Revenue operations · RevOps leadership",
+          growthScore: 84,
+          trendVerb: "Accelerating"
+        },
+        VaultCanvas: {
+          companyName: "VaultCanvas",
+          blurb:
+            "Audit and policy automation niche with strong compliance story; broader security platforms compress cycle times for buyers seeking one-vendor coverage.",
+          valuationBand: "$118M–$145M band (mock implied)",
+          accountsLabel: "~420 active accounts (est.)",
+          segments: "Mid-market · Technology & SaaS · Regulated SMB",
+          growthScore: 64,
+          trendVerb: "Consolidating focus"
+        },
+        "Pulse Meridian": {
+          companyName: "Pulse Meridian",
+          blurb:
+            "Retention playbooks create switching costs; challenger motion from bundled customer-success suites adding telemetry layers at bundled price points.",
+          valuationBand: "$300M–$380M band (mock implied)",
+          accountsLabel: "~1.1k active accounts (est.)",
+          segments: "Enterprise CS · Expansion revenue · Lifecycle teams",
+          growthScore: 76,
+          trendVerb: "Outpacing blended peer set"
+        },
+        "Forge Atlas": {
+          companyName: "Forge Atlas",
+          blurb:
+            "Land-and-expand through developer-led API adoption; adjacent hyperscaler metering compresses differentiated pricing power on standalone gateways.",
+          valuationBand: "$86M–$108M band (mock implied)",
+          accountsLabel: "~310 active accounts (est.)",
+          segments: "Platform engineering · API-first teams · Infra",
+          growthScore: 69,
+          trendVerb: "Accelerating off a smaller base"
+        }
+      };
+
+      function closeCompetitorsModal() {
+        if (!competitorsModal) return;
+        competitorsModal.setAttribute("hidden", "");
+        competitorsModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      function openCompetitorsModal(companyKey, fundingM) {
+        if (!competitorsModal || !compTitle) return;
+        var brief = COMPETITOR_BRIEF[companyKey];
+        if (!brief) {
+          brief = Object.assign({}, FALLBACK_COMPETITOR_BRIEF, {
+            companyName: companyKey || FALLBACK_COMPETITOR_BRIEF.companyName
+          });
+        }
+        compTitle.textContent = brief.companyName;
+        compFundingMeta.textContent =
+          "Total funding on file: $" + String(fundingM) + "M (table field · illustrative)";
+        compBlurb.textContent = brief.blurb;
+        compMetricValuation.textContent = brief.valuationBand;
+        compMetricAccounts.textContent = brief.accountsLabel;
+        compMetricSegments.textContent = "Top segments: " + brief.segments;
+        compMetricGrowth.textContent = String(brief.growthScore);
+        compMetricGrowthHint.textContent =
+          "YoY ARR trajectory (est.) — " + brief.trendVerb;
+
+        competitorsModal.removeAttribute("hidden");
+        competitorsModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        if (competitorsModalClose) competitorsModalClose.focus();
+      }
+
+      if (tbody) {
+        tbody.addEventListener("click", function (e) {
+          var btn = e.target.closest(".btn-competitors");
+          if (!btn) return;
+          var tr = btn.closest("tr");
+          if (!tr || tr.hidden) return;
+          var key = tr.getAttribute("data-company");
+          var fundingM = tr.getAttribute("data-funding-m") || "0";
+          openCompetitorsModal(key, fundingM);
+        });
+      }
+
+      if (competitorsModal) {
+        competitorsModal.addEventListener("click", function (e) {
+          if (e.target.closest("[data-modal-dismiss]")) closeCompetitorsModal();
+        });
+      }
+      if (competitorsModalClose) {
+        competitorsModalClose.addEventListener("click", closeCompetitorsModal);
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (!competitorsModal || competitorsModal.hasAttribute("hidden")) return;
+        closeCompetitorsModal();
+      });
+
+      function refreshRows() {
+        rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));
+      }
+
+      function rowMarketScore(row) {
+        var funding = Number(row.getAttribute("data-funding-m")) || 0;
+        var emp = Number(row.getAttribute("data-employees")) || 0;
+        return funding / 10 + emp / 100;
+      }
+
+      function stripMarketTiers(td) {
+        td.classList.remove("market-score--top", "market-score--mid", "market-score--bottom");
+        td.removeAttribute("title");
+        td.removeAttribute("aria-label");
+      }
+
+      function sortVisibleRowsApplyScoresAndTiers() {
+        refreshRows();
+        rows.forEach(function (row) {
+          var scoreCell = row.querySelector(".market-score");
+          if (!scoreCell) return;
+          stripMarketTiers(scoreCell);
+          scoreCell.textContent = rowMarketScore(row).toFixed(1);
+        });
+
+        var visibleRows = rows
+          .filter(function (row) {
+            return !row.hidden;
+          })
+          .sort(function (a, b) {
+            return rowMarketScore(b) - rowMarketScore(a);
+          });
+        var hiddenRows = rows.filter(function (row) {
+          return row.hidden;
+        });
+
+        visibleRows.forEach(function (row) {
+          tbody.appendChild(row);
+        });
+        hiddenRows.forEach(function (row) {
+          tbody.appendChild(row);
+        });
+
+        refreshRows();
+
+        var n = visibleRows.length;
+        visibleRows.forEach(function (row, i) {
+          var td = row.querySelector(".market-score");
+          if (!td) return;
+          var tier;
+          if (n >= 4) {
+            if (i < 2) tier = "top";
+            else if (i >= n - 2) tier = "bottom";
+            else tier = "mid";
+          } else if (n === 3) {
+            if (i < 2) tier = "top";
+            else tier = "bottom";
+          } else if (n === 2 || n === 1) {
+            tier = "top";
+          } else return;
+
+          td.classList.add("market-score--" + tier);
+          if (tier === "top") {
+            td.title = "Market tier among visible peers: Top cohort";
+            td.setAttribute("aria-label", "Market score " + td.textContent + ", top cohort");
+          } else if (tier === "mid") {
+            td.title = "Market tier among visible peers: Mid cohort";
+            td.setAttribute("aria-label", "Market score " + td.textContent + ", mid cohort");
+          } else {
+            td.title = "Market tier among visible peers: Bottom cohort";
+            td.setAttribute("aria-label", "Market score " + td.textContent + ", bottom cohort");
+          }
+        });
+      }
+
+      function normalize(s) {
+        return (s || "").toLowerCase().trim();
+      }
+
+      function getVisibleFundingRows() {
+        return rows.filter(function (row) {
+          return !row.hidden;
+        });
+      }
+
+      function updateFundingChart() {
+        if (typeof Chart === "undefined") return;
+
+        var visible = getVisibleFundingRows();
+        var labels = visible.map(function (r) {
+          return r.getAttribute("data-company") || r.querySelector(".company-name-cell").textContent.trim();
+        });
+        var values = visible.map(function (r) {
+          return Number(r.getAttribute("data-funding-m")) || 0;
+        });
+        var backgrounds = labels.map(function (_, i) {
+          return navyPalette[i % navyPalette.length];
+        });
+        var borders = labels.map(function (_, i) {
+          return borderPalette[i % borderPalette.length];
+        });
+
+        if (chartInstance) {
+          chartInstance.destroy();
+          chartInstance = null;
+        }
+
+        if (!visible.length || !canvas) {
+          if (chartWrap) chartWrap.style.display = "none";
+          return;
+        }
+
+        if (chartWrap) chartWrap.style.display = "";
+
+        var ctx = canvas.getContext("2d");
+
+        Chart.defaults.font.family =
+          '"Instrument Sans", system-ui, -apple-system, sans-serif';
+        Chart.defaults.color = "rgba(148, 163, 184, 0.92)";
+
+        chartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: "Funding ($M)",
+                data: values,
+                backgroundColor: backgrounds,
+                borderColor: borders,
+                borderWidth: 1,
+                borderRadius: 6,
+                barPercentage: 0.72,
+                categoryPercentage: 0.82
+              }
+            ]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              tooltip: {
+                backgroundColor: "rgba(10, 22, 40, 0.96)",
+                titleColor: "#f8fafc",
+                bodyColor: "rgba(226, 232, 240, 0.9)",
+                borderColor: "rgba(148, 163, 184, 0.22)",
+                borderWidth: 1,
+                padding: 10,
+                displayColors: true,
+                callbacks: {
+                  label: function (ctx) {
+                    var v = ctx.parsed && ctx.parsed.x != null ? ctx.parsed.x : ctx.raw;
+                    return " $" + Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 }) + "M";
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: {
+                  color: "rgba(148, 163, 184, 0.14)"
+                },
+                ticks: {
+                  color: "rgba(203, 213, 225, 0.8)",
+                  callback: function (val) {
+                    return "$" + val + "M";
+                  },
+                  padding: 6
+                },
+                border: {
+                  display: false
+                }
+              },
+              y: {
+                grid: {
+                  display: false
+                },
+                ticks: {
+                  color: "#e2e8f0",
+                  font: { size: 12, weight: "500" },
+                  padding: 10,
+                  mirror: false
+                },
+                border: {
+                  color: "rgba(148, 163, 184, 0.12)"
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function filter() {
+        var q = normalize(input.value);
+        var visible = 0;
+
+        rows.forEach(function (row) {
+          var hay = normalize(row.getAttribute("data-search") || row.textContent);
+          var match = !q || hay.indexOf(q) !== -1;
+          row.hidden = !match;
+          if (match) visible++;
+        });
+
+        empty.classList.toggle("visible", visible === 0);
+        if (chartBlock) chartBlock.hidden = visible === 0;
+        sortVisibleRowsApplyScoresAndTiers();
+        refreshRows();
+        updateFundingChart();
+      }
+
+      input.addEventListener("input", filter);
+      input.addEventListener("search", filter);
+
+      function init() {
+        filter();
+      }
+
+      init();
+      if (typeof Chart === "undefined") {
+        window.addEventListener("load", init);
+      }
+    })();
+  </script>
+</body>
+</html>
